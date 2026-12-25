@@ -1,0 +1,12 @@
+[package]
+name = "ruffle-eager-font-glyphs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ruffle_core = { git = "https://github.com/ruffle-rs/ruffle", rev = "8ac301c9348f11229d988b301eec4727d758e2fe" }
+ruffle_render = { git = "https://github.com/ruffle-rs/ruffle", rev = "8ac301c9348f11229d988b301eec4727d758e2fe" }
+ruffle_render_wgpu = { git = "https://github.com/ruffle-rs/ruffle", rev = "8ac301c9348f11229d988b301eec4727d758e2fe" }
+swf = { git = "https://github.com/ruffle-rs/ruffle", rev = "8ac301c9348f11229d988b301eec4727d758e2fe" }
+wgpu = "30.0.2"
