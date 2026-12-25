@@ -10,7 +10,11 @@ Pinned to upstream `ruffle-rs/ruffle` `master` at `8ac301c9348f11229d988b301eec4
 cargo run --release
 # Optional: pass font count (default 10)
 cargo run --release -- 20
+# Regenerate standalone repro.swf (10 DefineFont3 ASCII fonts x 95 glyphs, 0 text fields)
+cargo run --release -- --write-swf repro.swf
 ```
+
+A pre-generated standalone `repro.swf` is included in the repository root and can be loaded directly in `ruffle_desktop` or `ruffle_web`.
 
 ## Results
 

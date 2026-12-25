@@ -238,13 +238,30 @@ fn sample_macos_gpu_mem() -> Option<(String, String)> {
 }
 
 fn main() -> ExitCode {
-    let num_fonts: u16 = std::env::args()
-        .nth(1)
-        .and_then(|s| s.parse().ok())
-        .unwrap_or(10);
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut write_swf_path: Option<String> = None;
+    let mut num_fonts: u16 = 10;
+    let mut i = 0;
+    while i < args.len() {
+        if args[i] == "--write-swf" {
+            if let Some(path) = args.get(i + 1) {
+                write_swf_path = Some(path.clone());
+                i += 2;
+                continue;
+            }
+        } else if let Ok(n) = args[i].parse::<u16>() {
+            num_fonts = n;
+        }
+        i += 1;
+    }
     let glyphs_per_font: u16 = 95; // U+0020..=U+007E (printable ASCII)
 
     let font3_ascii = make_font2_swf(num_fonts, 0x0020, glyphs_per_font);
+    if let Some(path) = write_swf_path {
+        std::fs::write(&path, &font3_ascii).expect("write repro swf");
+        println!("Wrote {path} ({} bytes: {num_fonts} DefineFont3 ASCII fonts x {glyphs_per_font} glyphs, 0 text fields)", font3_ascii.len());
+        return ExitCode::SUCCESS;
+    }
     let font3_cyrillic = make_font2_swf(num_fonts, 0x0400, glyphs_per_font);
     let font1 = make_font1_swf(num_fonts, glyphs_per_font);
 
